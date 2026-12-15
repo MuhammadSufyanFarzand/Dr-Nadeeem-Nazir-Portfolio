@@ -16,17 +16,7 @@ export const HeroSection: React.FC = () => {
   const [typedText, setTypedText] = useState(profile.rotatingDisciplines[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const [permanentPhoto, setPermanentPhoto] = useState<string>(() => {
-    if (SAVED_PORTRAIT_DATA_URL) return SAVED_PORTRAIT_DATA_URL;
-    if (profile.portraitUrl) return profile.portraitUrl;
-    try {
-      const saved = localStorage.getItem('nn_portfolio_preview_photo');
-      if (saved) return saved;
-    } catch {
-      // Ignore storage errors
-    }
-    return '';
-  });
+  const permanentPhoto = SAVED_PORTRAIT_DATA_URL || profile.portraitUrl;
 
   // Interactive mouse & touch parallax for the portrait assembly
   const pointerX = useMotionValue(0);
@@ -34,26 +24,6 @@ export const HeroSection: React.FC = () => {
   const smoothPointerX = useSpring(pointerX, { stiffness: 120, damping: 20 });
   const smoothPointerY = useSpring(pointerY, { stiffness: 120, damping: 20 });
   const badgeOffsetReverseX = useTransform(smoothPointerX, (v) => -v * 0.7);
-  const badgeOffsetReverseY = useTransform(smoothPointerY, (v) => -v * 0.7);
-
-  useEffect(() => {
-    if (SAVED_PORTRAIT_DATA_URL) {
-      setPermanentPhoto(SAVED_PORTRAIT_DATA_URL);
-      return;
-    }
-    if (profile.portraitUrl) {
-      setPermanentPhoto(profile.portraitUrl);
-      return;
-    }
-    try {
-      const saved = localStorage.getItem('nn_portfolio_preview_photo');
-      if (saved) {
-        setPermanentPhoto(saved);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, [profile.portraitUrl]);
 
   // Smooth typewriter animation for Accounting | Finance | Law | Information Technology (Active on Mobile & Desktop)
   useEffect(() => {
@@ -366,7 +336,7 @@ export const HeroSection: React.FC = () => {
                     src={permanentPhoto}
                     alt={profile.name}
                     referrerPolicy="no-referrer"
-                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                    className="absolute inset-0 w-full h-full object-cover object-[66%_25%] pointer-events-none"
                   />
                 ) : (
                   <>

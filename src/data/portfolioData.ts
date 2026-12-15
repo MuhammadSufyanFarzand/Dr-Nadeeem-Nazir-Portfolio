@@ -91,8 +91,8 @@ export const PORTFOLIO_DATA = {
       'Ph.D. Finance',
       'Advocate High Court',
     ],
-    // Permanent profile portrait stored in /public/profile-photo.png:
-    portraitUrl: '/profile-photo.png',
+    // Permanent profile portrait stored in /public/assets/aistudio/:
+    portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_1.04.44_PM_1f9dd615.jpeg',
     portraitPlaceholderLabel: 'Profile Photo',
   },
 

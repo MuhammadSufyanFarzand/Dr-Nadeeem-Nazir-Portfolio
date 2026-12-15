@@ -58,8 +58,13 @@ export const FloatingWhatsApp: React.FC = () => {
               }}
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center font-serif-display font-bold text-sm">
-                  {PORTFOLIO_DATA.profile.monogram}
+                <div className="w-10 h-10 rounded-full overflow-hidden border border-white/40 bg-white/20 shrink-0">
+                  <img
+                    src={PORTFOLIO_DATA.profile.portraitUrl}
+                    alt={PORTFOLIO_DATA.profile.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-[66%_22%]"
+                  />
                 </div>
                 <div>
                   <p className="font-serif-display font-semibold text-sm leading-tight">
